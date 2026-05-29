@@ -48,7 +48,7 @@ def verify_token(token: str):
             SECRET_KEY,
             algorithms=[ALGORITHM]
         )
-        print(payload)      #rm
+       
         user_id = payload.get("user_id")
 
         if user_id is None:
@@ -63,7 +63,7 @@ def get_current_user(
     token: str = Depends(oauth2_scheme),
     db: Session = Depends(get_db)
 ):
-    print("TOKEN RECEIVED:", token)# rm
+   
     user_id = verify_token(token)
 
     if not user_id:
